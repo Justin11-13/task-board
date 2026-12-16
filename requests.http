@@ -1,0 +1,75 @@
+用extention/http来测试API接口的请求和响应。
+
+### 1. 正确的新增（应该 201）
+POST http://127.0.0.1:8000/api/tasks
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "Buy coffee",
+  "due_date": "2026-12-31"
+}
+
+### 2. 空白标题（应该 422）
+POST http://127.0.0.1:8000/api/tasks
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "   "
+}
+
+### 3. 不存在的状态（应该 422）
+POST http://127.0.0.1:8000/api/tasks
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "Bad status",
+  "status": "finished"
+}
+
+### 4. 错误的日期格式（应该 422）
+POST http://127.0.0.1:8000/api/tasks
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": "Bad date",
+  "due_date": "31/12/2026"
+}
+
+### 5. 只改状态（应该 200，标题不变）
+PATCH http://127.0.0.1:8000/api/tasks/7
+Content-Type: application/json
+Accept: application/json
+
+{
+  "status": "in_progress"
+}
+
+### 6. 把标题改成空的（应该 422）
+PATCH http://127.0.0.1:8000/api/tasks/7
+Content-Type: application/json
+Accept: application/json
+
+{
+  "title": ""
+}
+
+### 7. 修改不存在的任务（应该 404）
+PATCH http://127.0.0.1:8000/api/tasks/9999
+Content-Type: application/json
+Accept: application/json
+
+{
+  "status": "done"
+}
+
+### 8. 删除任务（应该 204）
+DELETE http://127.0.0.1:8000/api/tasks/7
+Accept: application/json
+
+### 9. 再删一次同一个（应该 404，因为已经没有了）
+DELETE http://127.0.0.1:8000/api/tasks/7
+Accept: application/json

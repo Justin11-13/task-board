@@ -3,6 +3,8 @@
 namespace Database\Factories;
 
 use App\Models\Task;
+// 导入 Task 类，之后可以直接使用 Task 类名，相当于JAVA的import语句
+// 不需要每次编写完整的 Namespace 路径。
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
