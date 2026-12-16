@@ -1,0 +1,70 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #f4f5f7;
+    color: #1f2933;
+}
+
+header { background: #1f2933; color: #fff; padding: 16px 24px; }
+header h1 { margin: 0; font-size: 1.4rem; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+
+/* ---------- 表单 ---------- */
+.form-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+.form-card h2 { margin-top: 0; font-size: 1.1rem; }
+
+.form-row { display: flex; gap: 12px; flex-wrap: wrap; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; flex: 1 1 200px; }
+label.full-width { margin-top: 12px; }
+
+input, textarea, select, button {
+    font: inherit;
+    padding: 8px;
+    border: 1px solid #cbd2d9;
+    border-radius: 6px;
+}
+textarea { resize: vertical; }
+
+button { cursor: pointer; background: #2563eb; color: #fff; border: none; }
+button.secondary { background: #e4e7eb; color: #1f2933; }
+button.danger { background: #dc2626; }
+
+.form-actions { margin-top: 12px; display: flex; gap: 8px; }
+.error { color: #dc2626; margin: 8px 0 0; }
+
+/* ---------- 看板 ---------- */
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+.column { background: #e4e7eb; border-radius: 8px; padding: 12px; min-height: 200px; }
+.column h2 { margin: 0 0 12px; font-size: 1rem; }
+
+.task-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+
+/* ---------- 任务卡片 ---------- */
+.task { background: #fff; border-radius: 6px; padding: 12px; border-left: 4px solid #2563eb; }
+.task h3 { margin: 0 0 4px; font-size: 1rem; word-break: break-word; }
+.task p { margin: 0 0 8px; font-size: 0.9rem; white-space: pre-wrap; }
+.task .meta { font-size: 0.8rem; color: #616e7c; margin-bottom: 8px; }
+.task .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.task .actions select,
+.task .actions button { padding: 4px 8px; font-size: 0.85rem; }
+
+/* 逾期：红色边框 + 淡红背景 */
+.task.overdue { border-left-color: #dc2626; background: #fef2f2; }
+.task .overdue-label { color: #dc2626; font-weight: bold; }
+
+.empty { color: #616e7c; font-size: 0.9rem; }
+
+/* 手机等窄屏幕：三栏变成一栏 */
+@media (max-width: 800px) {
+    .board { grid-template-columns: 1fr; }
+}

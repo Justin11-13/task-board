@@ -23,7 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );
 
-         // 找不到任务时，返回简单清楚的错误，不要把内部细节秀出来
+         // 发送找不到任务时，返回简单清楚的错误，不要把内部细节秀出来
         $exceptions->render(function (NotFoundHttpException $e, Request $request) { 
             //当发生找不到内容的错误的时候执行下面内容
             if ($request->is('api/*') && $e->getPrevious() instanceof ModelNotFoundException) {
